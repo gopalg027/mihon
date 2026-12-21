@@ -1,6 +1,6 @@
 # Mihon Lab baseline
 
-Unofficial personal build from [Mihon v0.21.3](https://github.com/mihonapp/mihon/releases/tag/v0.21.3), commit `feadad5e1e2bf638be6e2ca317d11657b09d4596`, under the original Apache-2.0 license. The upstream main branch is left intact; development occurs on `personal`.
+Unofficial personal build from [Mihon v0.21.3](https://github.com/mihonapp/mihon/releases/tag/v0.21.3), commit `feadad5e1e2bf638be6e2ca317d11657b09d4596`, under the original Apache-2.0 license. The upstream main branch is left intact; development occurs on `personal`. The successful first smoke-test source is preserved in the [baseline-v0.21.3 branch](https://github.com/gopalg027/mihon/tree/baseline-v0.21.3).
 
 ## Scope of changes
 
@@ -11,11 +11,11 @@ Unofficial personal build from [Mihon v0.21.3](https://github.com/mihonapp/mihon
 
 ## CI
 
-In the fork, enable Actions if asked. Push to the `personal` branch to build. A run without signing secrets produces a temporary runner-signed **smoke-test** artifact, not suitable for retaining data across builds.
+Push to the `personal` branch to build under [GitHub Actions](https://github.com/gopalg027/mihon/actions). Dependency and build outputs are cached between runs. The ARM64 and universal APKs are uploaded separately. The build step does not receive the permanent signing credentials; the later APK signing step uses the temporary runner filesystem, removes the keystore on exit, and verifies the signing certificate. A run without signing secrets produces temporary runner-signed **smoke-test** artifacts only, not suitable for retaining data across builds.
 
 Before using this as your regular app, configure a persistent signing key. With GitHub CLI authenticated and Java's keytool on PATH, switch to the personal branch and run `powershell -NoProfile -File tools/setup-signing.ps1` from the repository. The script stores the key and password locally outside the repo, sends them to GitHub Actions as encrypted repository secrets, and avoids replacing a remote key when the local copy is missing. Securely back up the local signing directory (prefer an encrypted vault). Never publish the private key or password.
 
-After signing setup, push a new commit to `personal` to trigger a stable signed build. A signed artifact includes both universal and ARM64 APKs and SHA-256 checksums. Choose ARM64 for the Vivo X200T. Subsequent releases must use this same key. Do not install a smoke-test APK and then expect it to upgrade to the permanently signed one.
+After signing setup, push a new commit to `personal` to trigger a permanently signed build. When testing, APK verification and signing checks pass, the workflow publishes both APK variants, their SHA-256 checksums and the public signing certificate fingerprint to [GitHub Releases](https://github.com/gopalg027/mihon/releases). The ARM64 APK has a stable direct URL after the first release: [latest ARM64 APK](https://github.com/gopalg027/mihon/releases/latest/download/mihon-lab-arm64-v8a.apk). Choose ARM64 for the Vivo X200T. Later releases must use the same signing key: publishing fails if its certificate differs from the last published Lab release. An installed smoke-test version must be uninstalled once (after backing up any data you wish to preserve) before installing the permanently signed one. The official Mihon app is not affected.
 
 ## Safe phone test
 
