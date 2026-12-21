@@ -1,3 +1,5 @@
+> **Mihon Lab — unofficial personal fork** of Mihon v0.21.3. This branch is a baseline for experimentation, not an official Mihon release. See [personal build and installation notes](MIHON-LAB.md). Original project information and attribution are retained below.
+
 <div align="center">
 
 <a href="https://mihon.app">

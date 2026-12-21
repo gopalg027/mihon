@@ -24,13 +24,13 @@ val Project.Config: BuildConfig get() = object : BuildConfig {
         }
         ?: Distribution.LOCAL
 
-    override val includeTelemetry: Boolean = project.flag("include-telemetry")
-        ?: (distribution == Distribution.CI || distribution == Distribution.GITHUB)
+    // Unofficial personal fork: do not send telemetry to Mihon services.
+    override val includeTelemetry: Boolean = false
 
     override val uploadCrashlyticsMapping: Boolean = includeTelemetry && (distribution == Distribution.GITHUB)
 
-    override val enableUpdater: Boolean = project.flag("enable-updater")
-        ?: (distribution != Distribution.LOCAL)
+    // Official APKs cannot update this differently signed package.
+    override val enableUpdater: Boolean = false
 
     override val includeDependencyInfo: Boolean = project.flag("include-dependency-info") ?: false
 }
